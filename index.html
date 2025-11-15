@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переменная X - Математические задачи</title>
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .problems-section, .reference-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .problem {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .problem:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .problem-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .difficulty {
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .easy { background: var(--success); }
+        .medium { background: var(--warning); }
+        .hard { background: var(--accent); }
+        
+        .problem-equation {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-check {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-check:hover {
+            background: #218838;
+        }
+        
+        .btn-hint {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-hint:hover {
+            background: #e0a800;
+        }
+        
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+        
+        .correct {
+            color: var(--success);
+        }
+        
+        .incorrect {
+            color: var(--accent);
+        }
+        
+        .hint {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .reference-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+        
+        .reference-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .dark-theme {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    
+    <div class="container">
+        <header>
+            <h1>Переменная X</h1>
+            <p class="subtitle">Решайте математические задачи от простых к сложным</p>
+        </header>
+        
+        <div class="content">
+            <section class="problems-section">
+                <h2 class="section-title">Задачи</h2>
+                
+                <div class="problem" id="problem1">
+                    <div class="problem-title">
+                        Задача 1
+                        <span class="difficulty easy">Легко</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">x + 5 = 12</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(1)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(1)">Подсказка</button>
+                    <div class="hint" id="hint1">Вычтите 5 из обеих частей уравнения.</div>
+                    <div class="result" id="result1"></div>
+                </div>
+                
+                <div class="problem" id="problem2">
+                    <div class="problem-title">
+                        Задача 2
+                        <span class="difficulty easy">Легко</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">3x = 15</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(2)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(2)">Подсказка</button>
+                    <div class="hint" id="hint2">Разделите обе части уравнения на 3.</div>
+                    <div class="result" id="result2"></div>
+                </div>
+                
+                <div class="problem" id="problem3">
+                    <div class="problem-title">
+                        Задача 3
+                        <span class="difficulty easy">Легко</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">2x - 4 = 10</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(3)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(3)">Подсказка</button>
+                    <div class="hint" id="hint3">Сначала прибавьте 4 к обеим частям, затем разделите на 2.</div>
+                    <div class="result" id="result3"></div>
+                </div>
+                
+                <div class="problem" id="problem4">
+                    <div class="problem-title">
+                        Задача 4
+                        <span class="difficulty medium">Средне</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">x/2 + 3 = 7</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(4)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(4)">Подсказка</button>
+                    <div class="hint" id="hint4">Сначала вычтите 3, затем умножьте обе части на 2.</div>
+                    <div class="result" id="result4"></div>
+                </div>
+                
+                <div class="problem" id="problem5">
+                    <div class="problem-title">
+                        Задача 5
+                        <span class="difficulty medium">Средне</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">4(x - 3) = 20</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(5)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(5)">Подсказка</button>
+                    <div class="hint" id="hint5">Сначала разделите обе части на 4, затем прибавьте 3.</div>
+                    <div class="result" id="result5"></div>
+                </div>
+                
+                <div class="problem" id="problem6">
+                    <div class="problem-title">
+                        Задача 6
+                        <span class="difficulty medium">Средне</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">5x + 2 = 3x + 10</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(6)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(6)">Подсказка</button>
+                    <div class="hint" id="hint6">Перенесите 3x влево, а 2 вправо, затем упростите.</div>
+                    <div class="result" id="result6"></div>
+                </div>
+                
+                <div class="problem" id="problem7">
+                    <div class="problem-title">
+                        Задача 7
+                        <span class="difficulty hard">Сложно</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">(2x + 1)/3 = 5</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(7)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(7)">Подсказка</button>
+                    <div class="hint" id="hint7">Умножьте обе части на 3, затем вычтите 1 и разделите на 2.</div>
+                    <div class="result" id="result7"></div>
+                </div>
+                
+                <div class="problem" id="problem8">
+                    <div class="problem-title">
+                        Задача 8
+                        <span class="difficulty hard">Сложно</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">x² - 5x + 6 = 0</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ (один из корней)">
+                    <button class="btn btn-check" onclick="checkAnswer(8)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(8)">Подсказка</button>
+                    <div class="hint" id="hint8">Разложите на множители: (x-2)(x-3)=0</div>
+                    <div class="result" id="result8"></div>
+                </div>
+                
+                <div class="problem" id="problem9">
+                    <div class="problem-title">
+                        Задача 9
+                        <span class="difficulty hard">Сложно</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">√(x + 5) = 3</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(9)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(9)">Подсказка</button>
+                    <div class="hint" id="hint9">Возведите обе части в квадрат, затем вычтите 5.</div>
+                    <div class="result" id="result9"></div>
+                </div>
+                
+                <div class="problem" id="problem10">
+                    <div class="problem-title">
+                        Задача 10
+                        <span class="difficulty hard">Сложно</span>
+                    </div>
+                    <p>Найдите значение X:</p>
+                    <div class="problem-equation">2ˣ = 16</div>
+                    <input type="number" class="answer-input" placeholder="Введите ответ">
+                    <button class="btn btn-check" onclick="checkAnswer(10)">Проверить</button>
+                    <button class="btn btn-hint" onclick="toggleHint(10)">Подсказка</button>
+                    <div class="hint" id="hint10">Представьте 16 как степень двойки: 16 = 2⁴</div>
+                    <div class="result" id="result10"></div>
+                </div>
+            </section>
+            
+            <section class="reference-section">
+                <h2 class="section-title">Справочные материалы</h2>
+                
+                <div class="reference-item">
+                    <div class="reference-title">Линейные уравнения</div>
+                    <p>Уравнение вида ax + b = c, где a, b, c - числа. Решение: x = (c - b) / a</p>
+                </div>
+                
+                <div class="reference-item">
+                    <div class="reference-title">Квадратные уравнения</div>
+                    <p>Уравнение вида ax² + bx + c = 0. Решается через дискриминант: D = b² - 4ac</p>
+                </div>
+                
+                <div class="reference-item">
+                    <div class="reference-title">Свойства степеней</div>
+                    <p>aⁿ ⋅ aᵐ = aⁿ⁺ᵐ, aⁿ / aᵐ = aⁿ⁻ᵐ, (aⁿ)ᵐ = aⁿᵐ</p>
+                </div>
+                
+                <div class="reference-item">
+                    <div class="reference-title">Правила решения уравнений</div>
+                    <p>1. Что сделано с одной стороной, должно быть сделано и с другой<br>
+                    2. Упрощайте выражения<br>
+                    3. Изолируйте переменную</p>
+                </div>
+                
+                <div class="reference-item">
+                    <div class="reference-title">Порядок операций</div>
+                    <p>Скобки → Степени → Умножение/Деление → Сложение/Вычитание</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Правильные ответы для задач
+        const correctAnswers = {
+            1: 7,
+            2: 5,
+            3: 7,
+            4: 8,
+            5: 8,
+            6: 4,
+            7: 7,
+            8: 2, // или 3
+            9: 4,
+            10: 4
+        };
+        
+        // Функция проверки ответа
+        function checkAnswer(problemNumber) {
+            const input = document.querySelector(`#problem${problemNumber} .answer-input`);
+            const result = document.getElementById(`result${problemNumber}`);
+            const userAnswer = parseFloat(input.value);
+            
+            if (isNaN(userAnswer)) {
+                result.textContent = "Пожалуйста, введите число";
+                result.className = "result incorrect";
+                return;
+            }
+            
+            // Для квадратного уравнения принимаем оба корня
+            if (problemNumber === 8 && (userAnswer === 2 || userAnswer === 3)) {
+                result.textContent = "Правильно!";
+                result.className = "result correct";
+            } else if (userAnswer === correctAnswers[problemNumber]) {
+                result.textContent = "Правильно!";
+                result.className = "result correct";
+            } else {
+                result.textContent = "Неверно. Попробуйте еще раз.";
+                result.className = "result incorrect";
+            }
+        }
+        
+        // Функция показа/скрытия подсказки
+        function toggleHint(problemNumber) {
+            const hint = document.getElementById(`hint${problemNumber}`);
+            hint.style.display = hint.style.display === "block" ? "none" : "block";
+        }
+        
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            themeToggle.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
+        });
+        
+        // Автопроверка при нажатии Enter
+        document.querySelectorAll('.answer-input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const problemNumber = this.closest('.problem').id.replace('problem', '');
+                    checkAnswer(parseInt(problemNumber));
+                }
+            });
+        });
+    </script>
+</body>
+</html>
